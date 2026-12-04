@@ -7128,7 +7128,7 @@ A continuación, se detallan las actividades realizadas y las evidencias obtenid
 
 ## Landing Page – GitHub Pages
 
-Se realizó el despliegue de la Landing Page de IceTrack utilizando **GitHub Pages**, servicio que permite publicar sitios web estáticos a partir de un repositorio de GitHub.
+Durante el Sprint 3 se verificó que la Landing Page de IceTrack seguía accesible desde su URL pública en GitHub Pages.
 
 ### Actividades realizadas
 
@@ -7148,7 +7148,7 @@ La evidencia muestra la configuración del servicio y/o la Landing Page publicad
 
 ## Aplicación Web – Vercel
 
-Se realizó el despliegue de la aplicación web de IceTrack creada para el segmento de dueños de equipos de refrigeración para heladerías utilizando **Vercel**, plataforma de alojamiento que permite publicar aplicaciones frontend e integrar los procesos de despliegue con repositorios de GitHub.
+Durante el Sprint 3 se verificó que la aplicación web de IceTrack cargaba desde su URL de producción en Vercel.
 
 ### Actividades realizadas
 
@@ -7169,7 +7169,7 @@ La evidencia permite observar el despliegue de producción de la aplicación web
 
 ## Aplicación Móvil – Firebase App Distribution
 
-Para la distribución de la aplicación móvil de IceTrack, desarrollada en Flutter para el segmento de técnicos o talleres de reparación, se utilizó **Firebase App Distribution**, servicio que permite distribuir versiones de prueba de aplicaciones móviles a diferentes grupos de evaluadores.
+Durante el Sprint 3 se verificó que la compilación de prueba de IceTrack seguía disponible en Firebase App Distribution para los evaluadores autorizados.
 
 ### Actividades realizadas
 
@@ -7191,7 +7191,7 @@ La evidencia permite visualizar la versión de la aplicación móvil distribuida
 
 ## Backend – Railway
 
-Se realizó el despliegue del backend de IceTrack, desarrollado en Spring Boot, Java, utilizando **Railway**, plataforma cloud que permite ejecutar aplicaciones y servicios backend en un entorno remoto.
+Durante el Sprint 3 se verificó en Railway que el servicio backend de IceTrack seguía activo.
 
 ### Actividades realizadas
 
@@ -7208,7 +7208,6 @@ Se realizó el despliegue del backend de IceTrack, desarrollado en Spring Boot, 
 **Figura 4. Despliegue del backend de IceTrack en Railway.**
 
 ![LandingPage.jpeg](assets/chapter06/sprint-2/Deployment%20Evidence/backend.jpeg)
-
 
 #### 6.2.2.9. Team Collaboration Insights during Sprint
 
@@ -7517,8 +7516,115 @@ La respuesta 201 registra el lote con los valores crudos y calibrados. Si la dif
 | [`a9175a0`](https://github.com/IceTrack-IoT/icetrack-edge-service/commit/a9175a0eba1e20f5928214f4e27ad972bb1bd62e) | Se integra la configuracion del Embedded Application |
 | [`038c0b5`](https://github.com/IceTrack-IoT/Embedded-App-IceTrack_IoT/commit/038c0b5a40c801e78f992833346a26f1deecccc4) | Se integra la configuracion del Embedded Application de manera incial en el repositorio |
 
-
 #### 6.2.3.8. Software Deployment Evidence for Sprint Review
+
+Durante el Sprint 3 se mantuvieron los despliegues de IceTrack realizados en el Sprint 2. Para la Sprint Review, se verificó la disponibilidad de la Landing Page, la aplicación web, la compilación móvil de prueba y el servicio backend.
+
+Los componentes de IceTrack se alojaron o distribuyeron mediante las siguientes plataformas:
+
+- **Landing Page:** GitHub Pages, desde donde se publica la página informativa del proyecto.
+- **Aplicación web:** Vercel, desde donde se accede a la interfaz web de IceTrack.
+- **Aplicación móvil:** Firebase App Distribution, plataforma utilizada para compartir compilaciones de prueba con los evaluadores autorizados.
+- **Backend:** Railway, donde se ejecutan los servicios y la lógica de negocio de la solución.
+
+A continuación, se detallan las actividades del despliegue original y las verificaciones realizadas para la Sprint Review del Sprint 3. Las capturas corresponden a los despliegues documentados en el Sprint 2.
+
+##### Landing Page – GitHub Pages
+
+La Landing Page de IceTrack se publicó mediante **GitHub Pages**, que permite alojar sitios web estáticos a partir de un repositorio de GitHub.
+
+###### Actividades de despliegue del Sprint 2
+
+1. Se actualizó la Landing Page respecto a la versión del Sprint 1.
+2. Se almacenó el código fuente en un repositorio de GitHub.
+3. Se habilitó GitHub Pages desde la configuración del repositorio.
+4. Se seleccionaron la rama y la carpeta con los archivos que se publicarían.
+5. Se comprobó que el sitio se había generado y que estaba disponible en la URL de GitHub Pages.
+
+###### Verificación del Sprint 3
+
+Se verificó que la Landing Page seguía accesible desde su URL pública.
+
+###### Evidencia del despliegue
+
+**Figura 1. Despliegue de la Landing Page de IceTrack en GitHub Pages durante el Sprint 2.**
+
+![Landing Page de IceTrack en GitHub Pages](assets/chapter06/sprint-2/Deployment%20Evidence/landing-page.jpeg)
+
+##### Aplicación web – Vercel
+
+La aplicación web de IceTrack, desarrollada en Angular para dueños de equipos de refrigeración para heladerías, se publicó en **Vercel**.
+
+###### Actividades de despliegue del Sprint 2
+
+1. Se preparó el proyecto frontend desarrollado en Angular para su despliegue.
+2. Se vinculó el repositorio de GitHub con Vercel.
+3. Se configuró el framework y los parámetros de compilación del proyecto.
+4. Se estableció la rama principal como referencia para los despliegues de producción.
+5. Se compiló y publicó la aplicación.
+6. Se verificó el estado del despliegue y el acceso mediante el dominio generado por Vercel.
+
+###### Verificación del Sprint 3
+
+Se comprobó que la aplicación web cargaba desde su URL de producción.
+
+###### Evidencia del despliegue
+
+**Figura 2. Panel de despliegue de la aplicación web de IceTrack en Vercel durante el Sprint 2.**
+
+![Aplicación web de IceTrack en Vercel](assets/chapter06/sprint-2/Deployment%20Evidence/frontend.jpeg)
+
+En la captura del Sprint 2, el despliegue de producción figura con el estado *Ready*.
+
+##### Aplicación móvil – Firebase App Distribution
+
+La aplicación móvil de IceTrack, desarrollada en Flutter para técnicos y talleres de reparación, se distribuyó mediante **Firebase App Distribution** para que los evaluadores autorizados pudieran acceder a una versión de prueba.
+
+###### Actividades de distribución del Sprint 2
+
+1. Se preparó el proyecto Flutter para generar una versión instalable de la aplicación.
+2. Se configuró el proyecto correspondiente en Firebase.
+3. Se integró la aplicación móvil con Firebase App Distribution.
+4. Se generó el archivo de instalación en el formato correspondiente a la versión distribuida.
+5. Se cargó la compilación en Firebase App Distribution.
+6. Se configuró el acceso para los grupos de distribución o evaluadores autorizados.
+7. Se verificó la disponibilidad de la compilación para su descarga e instalación.
+
+###### Verificación del Sprint 3
+
+Se comprobó que la compilación de prueba seguía disponible para los evaluadores autorizados.
+
+###### Evidencia de la distribución
+
+**Figura 3. Distribución de la aplicación móvil de IceTrack mediante Firebase App Distribution durante el Sprint 2.**
+
+![Aplicación móvil de IceTrack en Firebase App Distribution](assets/chapter06/sprint-2/Deployment%20Evidence/mobile.jpeg)
+
+La captura muestra la compilación de prueba distribuida a los evaluadores registrados durante el Sprint 2.
+
+##### Backend – Railway
+
+El backend de IceTrack, desarrollado en Java con Spring Boot, se desplegó en **Railway**.
+
+###### Actividades de despliegue del Sprint 2
+
+1. Se preparó el proyecto backend para su ejecución en el entorno de producción.
+2. Se vinculó el repositorio de GitHub que contiene el código fuente.
+3. Se crearon el proyecto y el servicio de despliegue en Railway.
+4. Se configuraron los parámetros necesarios para compilar y ejecutar la aplicación Java.
+5. Se establecieron las variables de entorno requeridas por el servicio.
+6. Se ejecutaron la compilación y el despliegue del backend.
+7. Se verificaron el estado del servicio y su disponibilidad mediante la dirección proporcionada por Railway.
+
+###### Verificación del Sprint 3
+
+Se verificó que el servicio backend seguía activo en Railway.
+
+###### Evidencia del despliegue
+
+**Figura 4. Despliegue del backend de IceTrack en Railway durante el Sprint 2.**
+
+![Backend de IceTrack en Railway](assets/chapter06/sprint-2/Deployment%20Evidence/backend.jpeg)
 
 #### 6.2.3.9. Team Collaboration Insights during Sprint
 
