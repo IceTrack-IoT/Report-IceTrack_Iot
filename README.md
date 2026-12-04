@@ -7333,6 +7333,8 @@ Durante el desarrollo del sprint 3, al igual que el sprint anterior, el equipo c
 
 
 #### 6.2.3.6. Execution Evidence for Sprint Review
+
+
 #### 6.2.3.7. Services Documentation Evidence for Sprint Review
 
 Durante el Sprint se documentaron los servicios que intervienen en el flujo del dispositivo IoT hacia la nube. En IceTrack Platform API se extendió la documentación OpenAPI mediante anotaciones `@Operation`, `@ApiResponses` y `@Schema`, con seguridad `X-API-Key` para el dispositivo y Bearer JWT para el propietario. El alcance incluye Monitoring (lotes con lecturas crudas y calibradas, nivel de luz, segundos de puerta abierta y presencia, eventos del borde y ventanas de mantenimiento). Además, el Edge Service publica su especificación OpenAPI mediante `flask-openapi3`, con los endpoints de lecturas, botón de mantenimiento, comandos del técnico y sincronización.
@@ -7517,7 +7519,23 @@ La respuesta 201 registra el lote con los valores crudos y calibrados. Si la dif
 
 
 #### 6.2.3.8. Software Deployment Evidence for Sprint Review
+
 #### 6.2.3.9. Team Collaboration Insights during Sprint
+
+Durante el desarrollo del Sprint 3, el equipo ha mantenido las estrategias de organización definidas desde el Sprint 1, fortaleciendo la coordinación y distribución de responsabilidades entre los integrantes. Estas asignaciones se realizaron durante reuniones periódicas, tanto presenciales como virtuales, permitiendo una planificación eficiente y un seguimiento continuo del avance de las actividades.
+
+Las responsabilidades fueron distribuidas considerando las competencias y fortalezas de cada integrante en las distintas áreas del proyecto, incluyendo frontend, backend, dispositivos IoT y desarrollo móvil. Esta evaluación permitió asignar tareas acordes a las capacidades de cada miembro, asegurando su cumplimiento dentro de los plazos establecidos y contribuyendo al desarrollo eficiente de la solución.
+
+Durante este Sprint se implementaron funcionalidades fundamentales para el crecimiento de IceTrack como producto, destacando los avances en los módulos móviles y en la integración de componentes IoT, elementos esenciales dentro de la propuesta tecnológica del proyecto. Asimismo, la organización adoptada ha facilitado una integración anticipada de los distintos componentes desarrollados por cada integrante, promoviendo la colaboración, la calidad del producto y la generación de valor en cada entrega.
+
+A continuación, se presenta la evidencia de la contribución de los integrantes del equipo en los diversos entregables desarrollados hasta la fecha:
+
+<div align="center">
+  <img src="./assets/capturas/insight3.png"
+  alt="InsightsTF"
+  style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #d0d7de; box-shadow: 0 4px 12px rgba(0,0,0,0.08);" />
+</div>
+
 
 ## 6.3. Validation Interviews
 ### 6.3.1. Diseño de Entrevistas
