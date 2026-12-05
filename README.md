@@ -7333,9 +7333,9 @@ Durante el desarrollo del sprint 3, al igual que el sprint anterior, el equipo c
 
 #### 6.2.3.6. Execution Evidence for Sprint Review
 
-Durante el Sprint 3, el trabajo de IceTrack se centró en mejorar la integración de las funcionalidades que ya se habían implementado en el Sprint 2. En esta iteración se completó al 100 % la integración de los flujos previstos, vinculando las acciones del propietario en la aplicación web con las actividades del técnico de mantenimiento en la aplicación móvil. El alcance comprendió la autenticación con Google, la configuración del dashboard, la gestión de dispositivos y umbrales de temperatura, la consulta de telemetría, el seguimiento de alertas y el ciclo de atención de solicitudes de servicio. También se incluyeron las notificaciones y la generación de reportes de excursiones térmicas.
+Durante el Sprint 3, el trabajo de IceTrack se centró en mejorar la integración de las funcionalidades que ya se habían implementado en el Sprint 2. En esta iteración se completó al 100 % la integración de los flujos previstos, vinculando las acciones del propietario en la aplicación web con las actividades del técnico de mantenimiento en la aplicación móvil y el funcionamiento del dispositivo IoT físico. El alcance comprendió la autenticación con Google, la configuración del dashboard, la gestión de dispositivos y umbrales de temperatura, la consulta de telemetría, el seguimiento de alertas y el ciclo de atención de solicitudes de servicio. También se incluyeron las notificaciones, la generación de reportes de excursiones térmicas y la integración del dispositivo físico con la plataforma para el monitoreo de temperatura.
 
-A continuación, se presentan las evidencias de ejecución correspondientes a las historias de usuario del Sprint Backlog 3. Las capturas muestran las acciones realizadas y los resultados obtenidos tras las mejoras de integración. Por ejemplo, cuando el técnico inicia la atención de una solicitud desde la aplicación móvil, el cambio de estado se refleja en la solicitud que consulta el propietario desde la aplicación web.
+A continuación, se presentan las evidencias de ejecución correspondientes a las historias de usuario del Sprint Backlog 3. Las capturas y fotografías muestran las acciones realizadas y los resultados obtenidos tras las mejoras de integración entre la aplicación web, la aplicación móvil y el dispositivo IoT físico. Por ejemplo, cuando el técnico inicia la atención de una solicitud desde la aplicación móvil, el cambio de estado se refleja en la solicitud que consulta el propietario desde la aplicación web. Asimismo, se presentan evidencias físicas del dispositivo IoT conectado y de su funcionamiento como componente encargado de la adquisición y transmisión de datos de temperatura.
 
 ##### Aplicación web
 
@@ -7420,6 +7420,42 @@ Nota. Se presenta el registro de una intervención mientras el dispositivo móvi
 </p>
 
 Nota. Se presenta la recepción de una notificación push en el dispositivo móvil del técnico y el acceso a la información relacionada con el equipo afectado. Esta evidencia complementa la distribución de notificaciones según el rol y corresponde a las US-32 y US-44. Elaboración propia.
+
+##### Dispositivo IoT físico
+
+**Figura 1. Dispositivo IoT con temperatura dentro del umbral**
+
+<p align="center">
+  <img src="assets/chapter06/sprint-1/verde.jpeg" alt="Dispositivo IoT con indicador verde por temperatura dentro del umbral" width="700">
+</p>
+
+Nota. Se presenta el dispositivo IoT físico en estado normal de operación, mostrando el indicador de color verde cuando los datos de temperatura se encuentran dentro del umbral configurado. Esta evidencia valida el comportamiento esperado del dispositivo durante el monitoreo regular. Elaboración propia.
+
+**Figura 2. Dispositivo IoT con temperatura fuera del umbral**
+
+<p align="center">
+  <img src="assets/chapter06/sprint-1/rojo.jpeg" alt="Dispositivo IoT con indicador rojo por temperatura fuera del umbral" width="700">
+</p>
+
+Nota. Se presenta el dispositivo IoT físico cuando detecta valores de temperatura fuera del umbral establecido, activando el indicador de color rojo. Esta evidencia demuestra la capacidad del dispositivo para identificar condiciones térmicas anómalas y apoyar la generación de alertas en la plataforma. Elaboración propia.
+
+**Figura 3. Dispositivo IoT en estado de mantenimiento**
+
+<p align="center">
+  <img src="assets/chapter06/sprint-1/ambar.jpeg" alt="Dispositivo IoT en estado de mantenimiento con indicador amarillo" width="700">
+</p>
+
+Nota. Se presenta el dispositivo IoT físico en estado de mantenimiento, representado mediante el indicador de color amarillo. Esta evidencia permite comprobar la identificación visual de un estado operativo asociado a revisión o intervención técnica del equipo. Elaboración propia.
+
+**Figura 4. Dispositivo IoT en proceso de reseteo**
+
+<p align="center">
+  <img src="assets/chapter06/sprint-1/azul.jpeg" alt="Dispositivo IoT en proceso de reseteo con indicador azul" width="700">
+</p>
+
+Nota. Se presenta el dispositivo IoT físico durante el proceso de reseteo, representado mediante el indicador de color azul. Esta evidencia complementa la validación de los estados funcionales del dispositivo y demuestra su comportamiento durante acciones de reinicio o restablecimiento. Elaboración propia.
+
+
 
 #### 6.2.3.7. Services Documentation Evidence for Sprint Review
 
