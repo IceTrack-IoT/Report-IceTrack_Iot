@@ -1626,7 +1626,7 @@ En esta sección se presentan los diagramas de arquitectura de software que repr
 
 El System Landscape Diagram presenta una vista de alcance del sistema IceTrack y su entorno, delimitando lo que pertenece a la solución y lo que es externo a ella. 
 
-![IceTrack System Landscape Diagram](assets/chapter04/diagrams/systemLandscape/IceTrackSystemLandscape.png)
+![IceTrack System Landscape Diagram](assets/chapter04/diagrams/c4/png/SystemLandscape.png)
 
 En conjunto, el landscape justifica el alcance del MVP: adquisición propia con hardware ESP32 y DS18B20/DHT22, procesamiento Edge con resiliencia offline, plataforma Cloud para telemetría, alertas y servicios, Landing pública para adquisición y delegación de identidad a Google, dejando la integración con controladores legacy como roadmap.
 
@@ -1634,19 +1634,53 @@ En conjunto, el landscape justifica el alcance del MVP: adquisición propia con 
 
 El Context Level Diagram muestra la relación entre el sistema IceTrack y los actores externos que interactúan con él, incluyendo usuarios, sistemas de terceros y dispositivos IoT.
 
-![IceTrack Context Level Diagram](assets/chapter04/c4/context/IceTrackSystemContext.png)
+![IceTrack Context Level Diagram](assets/chapter04/diagrams/c4/png/SystemContext.png)
 
 #### 4.1.3.3. Software Architecture Container Level Diagrams
 
 El Container Level Diagram muestra los contenedores de software que componen el sistema IceTrack, incluyendo aplicaciones web, servicios backend, bases de datos y otros componentes relevantes.
 
-![IceTrack Container Level Diagram](assets/chapter04/c4/container/IceTrackContainer.png)
+![IceTrack Container Level Diagram](assets/chapter04/diagrams/c4/png/ContainerView.png)
+
+La plataforma en la nube es un **monolito modular**: un solo despliegue Spring Boot en el que cada bounded context es un módulo con sus propias capas. En el diagrama cada módulo aparece como un contenedor dentro del grupo *Platform API (Spring Boot modular monolith)*, junto con el bus de eventos de integración (eventos de Spring con un outbox transaccional en JPA) y la base de datos PostgreSQL compartida, en la que cada módulo es dueño de sus tablas. Las aplicaciones web y móvil llaman directamente a la API de cada módulo; el gateway del local sincroniza la telemetría y recoge la configuración y las órdenes remotas; y el ESP32 solo se comunica con el gateway por la red local.
+
+El siguiente diagrama muestra cómo se relacionan los módulos entre sí: las llamadas síncronas a las fachadas de cada contexto (Anti-Corruption Layer), los eventos de integración publicados por medio del outbox y el acceso a la base de datos compartida.
+
+![IceTrack Platform API Modules](assets/chapter04/diagrams/c4/png/PlatformApiModules.png)
+
+##### Diagramas de componentes de las aplicaciones, el borde y el dispositivo
+
+Los contenedores que no son bounded contexts del backend también se descomponen en componentes. Las capas se distinguen por color: interfaz (amarillo), aplicación (azul), agregados de dominio (verde), servicios de dominio (gris azulado), infraestructura (rojo) y Anti-Corruption Layers (gris).
+
+**Aplicación web (Angular).** Vistas por bounded context (incluida el área de administración), stores y casos de uso, adaptadores HTTP y el cliente del stream en vivo.
+
+![IceTrack Web Application Components](assets/chapter04/diagrams/c4/png/WebAppComponents.png)
+
+**Aplicación móvil (Flutter).** Pantallas del técnico y del administrador, servicios de aplicación con la cola de intervenciones sin conexión, cliente de la API, notificaciones push e inicio de sesión con Google.
+
+![IceTrack Mobile Application Components](assets/chapter04/diagrams/c4/png/MobileAppComponents.png)
+
+**Edge API (Flask).** Recepción de lecturas por la red local, control autónomo de excursiones y mantenimiento, supervisión de órdenes remotas y de dispositivos sin enlace, y sincronización con la nube por medio del outbox.
+
+![IceTrack Edge API Components](assets/chapter04/diagrams/c4/png/EdgeApiComponents.png)
+
+**Aplicación embebida (ESP32).** Bucle principal, enlace con el gateway, señalización (LED, zumbador y LCD), órdenes recibidas y controladores de sensores y del botón de mantenimiento.
+
+![IceTrack Embedded Application Components](assets/chapter04/diagrams/c4/png/EmbeddedAppComponents.png)
+
+**Administration (bounded context de soporte).** Supervisión de solo lectura de toda la plataforma para el administrador, que lee las fachadas de los demás contextos.
+
+![IceTrack Administration Components](assets/chapter04/diagrams/c4/png/AdministrationComponents.png)
+
+El modelo completo está escrito en Structurizr DSL en [`assets/chapter04/diagrams/c4/IceTrack.dsl`](assets/chapter04/diagrams/c4/IceTrack.dsl), junto con los íconos que usa.
 
 #### 4.1.3.4. Software Architecture Deployment Diagrams
 
 El Deployment Diagram muestra la infraestructura de despliegue del sistema IceTrack, incluyendo nodos cloud, dispositivos IoT Edge (ESP32), base de datos y servicios externos como Google OAuth 2.0.
 
-![IceTrack Deplyment Level Diagram](assets/chapter04/c4/Deployment.png)
+![IceTrack Deployment Level Diagram](assets/chapter04/diagrams/c4/png/ProductionDeployment.png)
+
+La API de la plataforma (todos sus módulos) se ejecuta en un contenedor Docker en Railway, desplegado desde GitHub en cada cambio, y se conecta por la red privada de Railway a PostgreSQL 18 con su volumen persistente. La aplicación web se publica en Vercel, la landing page en GitHub Pages y la aplicación móvil se instala en los teléfonos Android desde Firebase App Distribution. En el local del cliente, el gateway ejecuta la Edge API en Docker sobre una laptop, mini-PC o Raspberry Pi, y cada equipo de refrigeración tiene un ESP32; durante el desarrollo el ESP32 se simuló en Wokwi y llegó al gateway mediante un túnel de Cloudflare.
 
 ## 4.2. Tactical-Level Domain-Driven Design
 
@@ -1866,7 +1900,7 @@ Responsabilidades de `SpringDataJpaUserRepository`:
 
 En el siguiente diagrama de componentes mostramos cómo organizamos internamente el bounded context Identity and Access Management. Se observa el Authentication Controller que recibe las solicitudes desde el API Gateway, los servicios de comandos y consultas de usuario, el aggregate User con su repositorio y la fachada que expone la información de cuentas y roles a los demás contextos. También se muestran las integraciones con Google Identity Platform y con Profiles and Preferences Management, ambas protegidas mediante capas anticorrupción, y el esquema `iam` de la base de datos.
 
-![IceTrack Bounded Context Component Level Diagram - IAM](assets/chapter04/c4/component/iamComponent.png)
+![IceTrack Bounded Context Component Level Diagram - IAM](assets/chapter04/diagrams/c4/png/IamComponents.png)
 
 #### 4.2.1.6. Bounded Context Software Architecture Code Level Diagrams.
 
@@ -2147,7 +2181,7 @@ Relaciones con destino explícito (ninguna flecha queda sin destino): `Profile.u
 
 En el siguiente diagrama de componentes mostramos cómo organizamos el contexto Profiles and Preferences en dos subdominios: Profile y DashboardConfiguration. Cada uno cuenta con su controlador, sus servicios de comandos y consultas, su aggregate y su repositorio. Se incluye también la fábrica que construye el perfil según el rol asignado, la fachada que expone el contexto a IAM, Notification y Service Request, y el esquema `profiles` de la base de datos.
 
-![IceTrack Bounded Context Component Level Diagram - Profiles and Preferences Management](assets/chapter04/c4/component/profilesComponent.png)
+![IceTrack Bounded Context Component Level Diagram - Profiles and Preferences Management](assets/chapter04/diagrams/c4/png/ProfilesComponents.png)
 
 #### 4.2.2.6. Bounded Context Software Architecture Code Level Diagrams.
 
@@ -2447,7 +2481,7 @@ Responsabilidades de los repositorios:
 En el siguiente diagrama de componentes mostramos la organización del contexto Monitoring and Alerting, que es el núcleo del negocio de IceTrack. Se distinguen los subdominios SensorReading y Alert. El primero recibe la telemetría mediante el Telemetry Controller, la almacena y la transmite al dashboard en tiempo real con el Telemetry Stream Controller. El segundo evalúa los umbrales, detecta dispositivos sin señal y gestiona el ciclo de vida de las alertas. También se muestran las capas anticorrupción hacia Device Management, Assets Management y Notification Management, la fachada que consumen otros contextos y el esquema `monitoring` de la base de datos.
 
 
-![IceTrack Bounded Context Component Level Diagram - Monitoring and Alerting](assets/chapter04/c4/component/monitoringComponent.png)
+![IceTrack Bounded Context Component Level Diagram - Monitoring and Alerting](assets/chapter04/diagrams/c4/png/MonitoringComponents.png)
 
 #### 4.2.3.6. Bounded Context Software Architecture Code Level Diagrams.
 
@@ -2722,7 +2756,7 @@ Responsabilidades de los repositorios:
 
 En el siguiente diagrama de componentes mostramos cómo organizamos el contexto Assets Management. Se observan el controlador que recibe las solicitudes desde el API Gateway, los servicios de comandos y consultas de sedes y equipos, sus aggregates y repositorios, y la fachada que expone los datos de los equipos a los demás contextos. También se muestra la relación con el esquema `assets` de la base de datos.
 
-![IceTrack Bounded Context Component Level Diagram - Assets Management](assets/chapter04/c4/component/assetComponent.png)
+![IceTrack Bounded Context Component Level Diagram - Assets Management](assets/chapter04/diagrams/c4/png/AssetsComponents.png)
 
 #### 4.2.4.6. Bounded Context Software Architecture Code Level Diagrams.
 
@@ -2964,7 +2998,7 @@ Responsabilidades del repositorio:
 
 En el siguiente diagrama de componentes mostramos cómo organizamos el contexto Device Management. Se observan el Device Controller que atiende el emparejamiento, el desemparejamiento y la rotación de la API key, los servicios de comandos y consultas, el aggregate `Device` con su repositorio y la fachada que usa Monitoring and Alerting para verificar credenciales. También se muestra la capa anticorrupción hacia Assets Management, que valida el equipo antes de emparejarlo, y el esquema `devices` de la base de datos.
 
-![IceTrack Bounded Context Component Level Diagram - Device Management](assets/chapter04/c4/component/deviceComponent.png)
+![IceTrack Bounded Context Component Level Diagram - Device Management](assets/chapter04/diagrams/c4/png/DeviceManagementComponents.png)
 
 #### 4.2.5.6. Bounded Context Software Architecture Code Level Diagrams.
 
@@ -3280,7 +3314,7 @@ Responsabilidades de los repositorios:
 
 En el siguiente diagrama de componentes mostramos cómo organizamos el contexto en tres subdominios: ServiceRequest, Intervention y Review. Cada uno cuenta con su controlador, sus servicios de comandos y consultas, su aggregate y su repositorio. Se incluye el servicio de dominio que resuelve los técnicos candidatos a una asignación, la fachada que consume Reporting and Analytics, las capas anticorrupción hacia Monitoring, Profiles y Notification, y el esquema `services` de la base de datos.
 
-![IceTrack Bounded Context Component Level Diagram - Service Request Management](assets/chapter04/c4/component/serviceComponent.png)
+![IceTrack Bounded Context Component Level Diagram - Service Request Management](assets/chapter04/diagrams/c4/png/ServiceRequestComponents.png)
 
 #### 4.2.6.6. Bounded Context Software Architecture Code Level Diagrams.
 
@@ -3520,7 +3554,7 @@ Responsabilidades del repositorio:
 
 En el siguiente diagrama de componentes mostramos cómo organizamos el contexto Notification Management. Se observan el Notification Controller que permite consultar, leer y descartar notificaciones, la fachada que reciben Monitoring, Service Request y Reporting, los servicios de comandos y consultas, el aggregate `Notification` con su repositorio y el servicio de dominio que resuelve a los destinatarios. También se muestra la capa anticorrupción hacia Profiles and Preferences y el esquema `notifications` de la base de datos.
 
-![IceTrack Bounded Context Component Level Diagram - Notification Management](assets/chapter04/c4/component/notificationComponent.png)
+![IceTrack Bounded Context Component Level Diagram - Notification Management](assets/chapter04/diagrams/c4/png/NotificationsComponents.png)
 
 #### 4.2.7.6. Bounded Context Software Architecture Code Level Diagrams.
 
@@ -3732,7 +3766,7 @@ Responsabilidades del repositorio:
 
 En el siguiente diagrama de componentes mostramos cómo organizamos el contexto Reporting and Analytics. Se observan el Report Controller que atiende la solicitud, búsqueda y descarga de reportes, los servicios de comandos y consultas, el aggregate `Report` con su repositorio, la estrategia de generación seleccionada según el tipo de reporte y el calculador de indicadores de la cadena de frío. También se muestran las capas anticorrupción hacia Service Request, Monitoring y Notification, y el esquema `reporting` de la base de datos.
 
-![IceTrack Bounded Context Component Level Diagram - Reporting and Analytics](assets/chapter04/c4/component/reportingComponent.png)
+![IceTrack Bounded Context Component Level Diagram - Reporting and Analytics](assets/chapter04/diagrams/c4/png/ReportingComponents.png)
 
 #### 4.2.8.6. Bounded Context Software Architecture Code Level Diagrams.
 
